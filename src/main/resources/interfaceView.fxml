@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane fx:id="MainBorderpane" minHeight="600.0" minWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gonnmerino.mam.controller.MainController">
+   <left>
+      <AnchorPane prefHeight="600.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label layoutX="37.0" layoutY="29.0" text="MAM" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="48.0" />
+               </font></Label>
+            <Label layoutX="31.0" layoutY="82.0" prefHeight="47.0" prefWidth="138.0" text="Medic Appointment Management" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="System Bold Italic" size="14.0" />
+               </font></Label>
+            <Button fx:id="turnos_btn" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="15.0" layoutY="162.0" mnemonicParsing="false" onAction="#mostrarTurnosView" prefHeight="50.0" prefWidth="170.0" text="Agenda" textAlignment="CENTER">
+               <font>
+                  <Font size="24.0" />
+               </font>
+                <!--<graphic>
+                    <ImageView>
+                        <image>
+                            <Image url="@images/agenda.png" />
+                        </image>
+                    </ImageView>
+                </graphic>-->
+            </Button>
+            <Button fx:id="pacientes_btn" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="15.0" layoutY="227.0" mnemonicParsing="false" onAction="#mostrarPacientesView" prefHeight="50.0" prefWidth="170.0" text="Pacientes" textAlignment="CENTER">
+               <font>
+                  <Font size="24.0" />
+               </font>
+                <!--<graphic>
+                    <ImageView>
+                        <image>
+                            <Image url="@images/paciente.png" />
+                        </image>
+                    </ImageView>
+                </graphic>-->
+            </Button>
+            <Button fx:id="medicos_btn" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="15.0" layoutY="292.0" mnemonicParsing="false" onAction="#mostrarMedicosView" prefHeight="50.0" prefWidth="170.0" text="Medicos" textAlignment="CENTER">
+               <font>
+                  <Font size="24.0" />
+               </font>
+                <!--<graphic>
+                    <ImageView>
+                        <image>
+                            <Image url="@images/medico.png" />
+                        </image>
+                    </ImageView>
+                </graphic>-->
+            </Button>
+            <Label fx:id="labelFecha" layoutX="34.0" layoutY="555.0" text="">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </left>
+</BorderPane>

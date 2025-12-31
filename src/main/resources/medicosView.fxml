@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="medicosAnchorpane" minHeight="400.0" minWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gonnmerino.mam.controller.medicosController">
+    <children>
+        <TableView fx:id="medico_table" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="60">
+            <columns>
+                <TableColumn fx:id="dni_col" prefWidth="80" text="Dni" />
+                <TableColumn fx:id="nombre_col" prefWidth="80" text="Nombre" />
+                <TableColumn fx:id="apellido_col" prefWidth="90" text="Apellido" />
+                <TableColumn fx:id="especialidad_col" prefWidth="110" text="Especialidad" />
+                <TableColumn fx:id="telefono_col" prefWidth="120" text="Telefono" />
+                <TableColumn fx:id="email_col" prefWidth="190" text="Email" />
+                <TableColumn fx:id="matricula_col" prefWidth="90" text="Matricula" />
+                <TableColumn fx:id="activo_col" prefWidth="120" text="Activo" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+        
+        <Button fx:id="agregarMedico_btn" mnemonicParsing="false" onAction="#activaModoAgregar" text="Agregar Medico" AnchorPane.rightAnchor="295.0" AnchorPane.topAnchor="13.0" />
+        <Button fx:id="editarMedico_btn" mnemonicParsing="false" onAction="#activaModoEdicion" text="Editar Medico" AnchorPane.rightAnchor="170.0" AnchorPane.topAnchor="13.0" />
+        <Button fx:id="eliminarMedico_btn" mnemonicParsing="false" onAction="#darBajaMedico" text="Dar de baja Medico" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="13.0" />
+
+        <StackPane fx:id="popupOverlay" style="-fx-background-color: rgba(0,0,0,0.5);" visible="false" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+
+            <AnchorPane fx:id="popupContent" maxHeight="500" maxWidth="600" minHeight="350" minWidth="450" prefHeight="350" prefWidth="500" style="-fx-background-color: #F8FDFE; -fx-padding: 20;">
+                <children>
+                    <Label text="Ingresar Medico" AnchorPane.leftAnchor="35.0" AnchorPane.topAnchor="-10.0">
+                        <font>
+                            <Font size="36.0" />
+                        </font>
+                    </Label>
+
+                    <TextField fx:id="dni_input" promptText="Dni" AnchorPane.leftAnchor="324.0" AnchorPane.rightAnchor="78.0" AnchorPane.topAnchor="246.0" />
+                    <TextField fx:id="nombre_input" promptText="Nombre" AnchorPane.leftAnchor="78.0" AnchorPane.rightAnchor="324.0" AnchorPane.topAnchor="119.0" />
+                    <TextField fx:id="apellido_input" promptText="Apellido" AnchorPane.leftAnchor="78.0" AnchorPane.rightAnchor="324.0" AnchorPane.topAnchor="180.0" />
+                    <TextField fx:id="matricula_input" promptText="Matricula" AnchorPane.leftAnchor="324.0" AnchorPane.rightAnchor="78.0" AnchorPane.topAnchor="180.0" />
+                    <TextField fx:id="telefono_input" promptText="N° Telefono" AnchorPane.leftAnchor="78.0" AnchorPane.rightAnchor="324.0" AnchorPane.topAnchor="305.0" />
+
+                    <TextField fx:id="especialidad_input" promptText="Especilidad" AnchorPane.leftAnchor="324.0" AnchorPane.rightAnchor="78.0" AnchorPane.topAnchor="119.0" />
+                    <TextField fx:id="email_input" promptText="Email" AnchorPane.leftAnchor="78.0" AnchorPane.rightAnchor="324.0" AnchorPane.topAnchor="246.0" />
+                    
+                    <Label fx:id="checkbox_label" text="Medico activo" AnchorPane.leftAnchor="324.0" AnchorPane.topAnchor="278.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <CheckBox fx:id="checkbox_input" AnchorPane.leftAnchor="332.0" AnchorPane.topAnchor="309.0" />
+
+                    <Button fx:id="aceptar_btn" mnemonicParsing="false" onAction="#aceptarMedico" prefHeight="25.0" prefWidth="149.0" text="Aceptar" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="78.0" />
+                    <Button fx:id="cancelar_btn" mnemonicParsing="false" onAction="#cerrarPopUp" prefHeight="25.0" prefWidth="149.0" text="Cancelar" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="324.0" />
+
+                    <Label text="Nombre" AnchorPane.leftAnchor="78.0" AnchorPane.topAnchor="85.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <Label text="Apellido" AnchorPane.leftAnchor="78.0" AnchorPane.topAnchor="151.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <Label text="Email" AnchorPane.leftAnchor="78.0" AnchorPane.topAnchor="217.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <Label text="Especialidad" AnchorPane.leftAnchor="324.0" AnchorPane.topAnchor="85.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <Label text="Matricula" AnchorPane.leftAnchor="326.0" AnchorPane.topAnchor="151.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <Label text="Telefono" AnchorPane.leftAnchor="76.0" AnchorPane.topAnchor="278.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                    <Label text="Documento" AnchorPane.leftAnchor="326.0" AnchorPane.topAnchor="217.0">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                    </Label>
+                </children>
+            </AnchorPane>
+        </StackPane>
+      <Label layoutX="14.0" layoutY="26.0" text="Medicos">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+    </children>
+</AnchorPane>
