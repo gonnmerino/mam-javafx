@@ -26,4 +26,4 @@ El proyecto fue desarrollado como **proyecto académico de final de año**.
 
 Base de datos relacional **MySQL**, modelada con **MySQL Workbench**.
 
-- Esquema disponible en:
+- Esquema disponible en: database\schema.sql
